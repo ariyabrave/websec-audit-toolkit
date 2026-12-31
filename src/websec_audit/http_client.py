@@ -12,9 +12,10 @@ class FetchError(Exception):
 
 def fetch_target(target: str) -> httpx.Response:
     """
-    Fetch a target using a simple HTTP GET request.
+    Fetch a target using an HTTP GET request.
 
-    Redirects are followed automatically.
+    Redirects are followed automatically, subject to HTTPX's
+    default redirect limit.
     """
 
     try:
@@ -26,6 +27,11 @@ def fetch_target(target: str) -> httpx.Response:
             },
         ) as client:
             response = client.get(target)
+
+    except httpx.TooManyRedirects as exc:
+        raise FetchError(
+            f"Too many redirects while accessing {target}: {exc}"
+        ) from exc
 
     except httpx.TimeoutException as exc:
         raise FetchError(

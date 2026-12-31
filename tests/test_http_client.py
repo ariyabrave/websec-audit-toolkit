@@ -87,4 +87,35 @@ def test_fetch_target_handles_connection_error(monkeypatch):
         FetchError,
         match="Could not connect",
     ):
-        fetch_target("https://google.com")
+        fetch_target("https://example.test")
+
+
+def test_fetch_target_returns_http_error_responses(monkeypatch):
+    def handler(request):
+        return httpx.Response(
+            404,
+            text="Not Found",
+        )
+
+    install_mock_transport(monkeypatch, handler)
+
+    response = fetch_target("https://example.test/missing")
+
+    assert response.status_code == 404
+    assert response.text == "Not Found"
+
+
+def test_fetch_target_handles_too_many_redirects(monkeypatch):
+    def handler(request):
+        return httpx.Response(
+            302,
+            headers={"Location": "/loop"},
+        )
+
+    install_mock_transport(monkeypatch, handler)
+
+    with pytest.raises(
+        FetchError,
+        match="Too many redirects",
+    ):
+        fetch_target("https://example.test/loop")
