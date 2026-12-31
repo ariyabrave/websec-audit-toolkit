@@ -37,3 +37,11 @@ This project is intended for authorized security testing, local security labs, a
 
 ```bash
 websec scan example.com
+```
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Looking for a place to start? Browse issues labeled
+[`good first issue`](https://github.com/ariyabrave/websec-audit-toolkit/labels/good%20first%20issue).
