@@ -36,6 +36,3 @@ pytest
 
 - Changes that break the "authorized testing only" scope
 - Large refactors without a prior issue discussion
-```
-
-Then `pip install -e ".[dev]"` works as documented. If you already have this, verify it's correct.
