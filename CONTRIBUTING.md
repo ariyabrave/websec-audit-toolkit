@@ -1,4 +1,3 @@
-```markdown
 # Contributing to WebSec Audit Toolkit
 
 Thanks for your interest! Here's how to get started.
