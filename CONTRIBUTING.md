@@ -10,3 +10,8 @@ cd websec-audit-toolkit
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"     # adjust if you have a dev extra
+```
+Running tests
+```bash
+
+pytest
